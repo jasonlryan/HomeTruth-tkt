@@ -50,3 +50,11 @@ HT-335 plan: `hometruth DOCS/docs/product/personal-agent-opda-delivery-plan.md`.
 **Decision needed.** Who owns provider eligibility, approval and withdrawal, and where should those decisions be maintained?
 
 This records planning requirements only. Connect your agent remains on the roadmap.
+
+## Jeff Green follow-up · 3 December 2026
+
+**Ontology and database.** Start with Person / account, Property relationship, scoped evidence, and the planned Delegated agent grant. Use HT-337 and HT-338 for authority and read access. The grant needs owner, eligible property, permitted operations, expiry and revocation. Record provider, client surface, eligibility, validation date and supporting evidence for each platform. Flag any missing grant, client-registration or audit mapping.
+
+**Data flow.** Verify official platform requirements for OpenAI, Meta and Gemini independently → document feasibility → use the first pilot surface already selected by this ticket → resolve owner grant on every request → authorise retrieval → emit the allowed response and an audit record. Test revocation before designing connection controls.
+
+**Acceptance.** Provide a platform-specific evidence matrix and demonstrate one permitted read, one cross-property denial and one revoked grant on the selected pilot. Other providers remain discovery candidates. Registration, publication and vendor outreach require separate execution.
