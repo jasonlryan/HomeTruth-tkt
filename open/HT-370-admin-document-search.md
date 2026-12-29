@@ -2,6 +2,7 @@
 
 **Priority:** P1 · second, independent of HT-369
 **Repo:** both
+**Jira:** [KAN-67](https://jasonryanhello.atlassian.net/browse/KAN-67)
 **Created:** 2026-12-29
 **Updated:** 2026-12-29
 

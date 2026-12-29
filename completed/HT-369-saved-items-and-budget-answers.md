@@ -2,6 +2,7 @@
 
 **Priority:** P1 · first
 **Repo:** both
+**Jira:** [KAN-66](https://jasonryanhello.atlassian.net/browse/KAN-66)
 **Created:** 2026-12-29
 **Updated:** 2026-12-29
 

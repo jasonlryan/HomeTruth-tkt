@@ -2,6 +2,7 @@
 
 **Priority:** P2 · third, with optional P3 follow-through
 **Repo:** both
+**Jira:** [KAN-68](https://jasonryanhello.atlassian.net/browse/KAN-68)
 **Created:** 2026-12-29
 **Updated:** 2026-12-29
 
