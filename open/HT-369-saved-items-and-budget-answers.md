@@ -47,3 +47,8 @@ No upstream blocker. Preserve HT-349 Notebooks and Tools routes. Deliver each ba
 
 ### 2026-12-29
 - Planning only. Review baseline frontend 9471034 and backend c70ccdb. In-memory checks reproduced the count and message mismatch. Concurrency remains a risk to test. No implementation or application tests in this ticket update.
+
+### 2026-12-29 · Draft review
+- [Backend #59](https://github.com/jasonlryan/HomeTruth-be/pull/59) at 1e57dc7 and [frontend #62](https://github.com/jasonlryan/HomeTruth-fe/pull/62) at 9930da6. Both drafted from current main after the KAN-65 merge.
+- First review found repeated initial field names, cancelled edits retained by the viewer and an opportunity to avoid redundant counts. Add explicit rollback coverage, exercise old history and check the editor against the prior API. Baseline frontend lint reproduced two import-order errors in QuoteRequest.test.jsx. Move only the mock below imports to restore the gate.
+- Isolated MySQL 8 authenticated route checks passed, including two users racing across item types. Initial frontend suite passed 370 tests. No investor data or demo services used.
