@@ -62,3 +62,7 @@ No upstream blocker. Preserve HT-349 Notebooks and Tools routes. Deliver each ba
 - Frontend CI=true npm test -- --watchAll=false --maxWorkers=3 passed 370 across 63 suites. npm run lint passed with existing popup.jsx chrome warning. npm run build compiled successfully. QuoteRequest.test.jsx mock moved below imports only.
 - Authenticated Playwright at 127.0.0.1:53722 used the exact feature build, real saved-note/budget routers, synthetic JWT and disposable DB, with unrelated API calls stubbed. Verified 5 of 5, three numeric zero answers, clearing one, progress changing from 25% to 17% and persisting after reload with two zeros intact. Ask and Budget Chat exercised by component tests.
 - Merge backend before frontend. Integration and demo restart remain separate. Demo processes on 3000 and 8360 unchanged.
+
+### 2026-12-29 · Ready for review
+- Each PR moved from draft to ready once. Both remain open, CLEAN and MERGEABLE on the recorded heads with no submitted reviews or changes requested. GitGuardian passed on both. No GitHub Actions runs were listed. Application test evidence is local.
+- Clear to merge backend then frontend. Keep the ticket open pending merge evidence. Removed the isolated browser server and temporary MySQL container. Original main listeners still active. No cutover or live demo journey testing performed.
