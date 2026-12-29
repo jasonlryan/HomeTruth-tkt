@@ -25,23 +25,23 @@ No upstream blocker. Preserve HT-349 Notebooks and Tools routes. Deliver each ba
 ## Phases and acceptance criteria
 
 ### 1. Enforce the allowance once
-- [ ] Both write paths use one per-user quota service. Serialize count and write across both record types so the final slot can be consumed only once. Renaming an already saved budget consumes no slot.
-- [ ] Return a stable rejection code, used count and limit. Preserve existing response fields and distinguish overall usage from filtered list totals.
+- [x] Both write paths use one per-user quota service. Serialize count and write across both record types so the final slot can be consumed only once. Renaming an already saved budget consumes no slot.
+- [x] Return a stable rejection code, used count and limit. Preserve existing response fields and distinguish overall usage from filtered list totals.
 
 ### 2. Share the save experience
-- [ ] Ask, Budget Chat and its viewer use one quota hook and response parser. Read the authoritative combined count. Avoid fetching 100 items or substituting notes alone when usage is unknown.
-- [ ] A rejection restores optimistic UI state and shows the same limit explanation on all three screens. Other errors remain distinguishable. Refresh usage after saves and deletions.
+- [x] Ask, Budget Chat and its viewer use one quota hook and response parser. Read the authoritative combined count. Avoid fetching 100 items or substituting notes alone when usage is unknown.
+- [x] A rejection restores optimistic UI state and shows the same limit explanation on all three screens. Other errors remain distinguishable. Refresh usage after saves and deletions.
 
 ### 3. Preserve budget answers
-- [ ] One ordered registry defines the twelve keys, prompts, validators and guidance. Derive allowed updates, next question, progress and status from it.
-- [ ] Zero survives save, status, reopen and edit. Null, undefined and empty strings remain unanswered. Existing saved conversations reopen without rewriting history.
+- [x] One ordered registry defines the twelve keys, prompts, validators and guidance. Derive allowed updates, next question, progress and status from it.
+- [x] Zero survives save, status, reopen and edit. Null, undefined and empty strings remain unanswered. Existing saved conversations reopen without rewriting history.
 
 ## Regression tests
 
-- [ ] API integration on isolated fixtures · start with two notes and two saved budgets. Race a new note against a different budget save. Exactly one succeeds, final usage is five and the other returns the quota code. Repeat with a second user to prove isolation.
-- [ ] At five, rename a saved budget, reject a new save, delete one item and retry successfully. Verify a failed write consumes no slot.
-- [ ] Frontend contract · one returned item with five total, filtered results, count unavailable, stale count followed by rejection and unrelated server failure. Exercise all three callers.
-- [ ] Round-trip zero debt, zero other income and zero service charges. Clear one field and check the next question, missing fields and progress agree in chat and viewer. Reject an unknown field.
+- [x] API integration on isolated fixtures · start with two notes and two saved budgets. Race a new note against a different budget save. Exactly one succeeds, final usage is five and the other returns the quota code. Repeat with a second user to prove isolation.
+- [x] At five, rename a saved budget, reject a new save, delete one item and retry successfully. Verify a failed write consumes no slot.
+- [x] Frontend contract · one returned item with five total, filtered results, count unavailable, stale count followed by rejection and unrelated server failure. Exercise all three callers.
+- [x] Round-trip zero debt, zero other income and zero service charges. Clear one field and check the next question, missing fields and progress agree in chat and viewer. Reject an unknown field.
 
 ## Implementation Log
 
@@ -52,3 +52,13 @@ No upstream blocker. Preserve HT-349 Notebooks and Tools routes. Deliver each ba
 - [Backend #59](https://github.com/jasonlryan/HomeTruth-be/pull/59) at 1e57dc7 and [frontend #62](https://github.com/jasonlryan/HomeTruth-fe/pull/62) at 9930da6. Both drafted from current main after the KAN-65 merge.
 - First review found repeated initial field names, cancelled edits retained by the viewer and an opportunity to avoid redundant counts. Add explicit rollback coverage, exercise old history and check the editor against the prior API. Baseline frontend lint reproduced two import-order errors in QuoteRequest.test.jsx. Move only the mock below imports to restore the gate.
 - Isolated MySQL 8 authenticated route checks passed, including two users racing across item types. Initial frontend suite passed 370 tests. No investor data or demo services used.
+
+### 2026-12-29 · Final local gate
+- Backend #59 main c7dad28f56e8fb84e95742b7a1ad23db6751c6f2 to c8e5b8c500b29afd71e9bb3d7f220f49ef24721f. Frontend #62 main 6187ff59020da32e3bf5922f517e351575e83b07 to 475c52fc1d65171ea23012298649766a1415e68d. All repairs on codex/ht-369-saved-items in each repo. Rechecked both full diffs from clean main after fixes. No remaining actionable findings. Both heads pushed, mergeable and no review threads.
+- Phase 1 locks the user before reads and writes, checks duplicate notes by chat_history_id and returns SAVED_ITEM_LIMIT plus used and limit. Filtered totalItems remains distinct from totalSavedItems. No migration.
+- Phase 2 reads one result with authoritative pagination before each attempt, so subsequent saves and deletes are reflected without a cached count. The existing delete API returns fresh usage. No new delete UI. Shared dialog and error handling across three screens. Session allowance remains separate.
+- Phase 3 derives prompts, parsing, allowed updates and progress from the ordered registry. Preserve zero and legacy transcript envelopes, clear empty answers and discard cancelled edits. No estimate formula changes.
+- Backend node --test tests/*.test.js with HT369_MYSQL_PORT pointing to disposable MySQL 8 passed 328, failed 0. One unrelated KAN62_MYSQL_TEST constraint test skipped because it needs its own prepared schema. Authenticated HTTP tests covered concurrent final-slot writes by two owners, rollback after insert, duplicate and cross-user attempts, rename, filtering, delete/retry, progress and history. No live model calls.
+- Frontend CI=true npm test -- --watchAll=false --maxWorkers=3 passed 370 across 63 suites. npm run lint passed with existing popup.jsx chrome warning. npm run build compiled successfully. QuoteRequest.test.jsx mock moved below imports only.
+- Authenticated Playwright at 127.0.0.1:53722 used the exact feature build, real saved-note/budget routers, synthetic JWT and disposable DB, with unrelated API calls stubbed. Verified 5 of 5, three numeric zero answers, clearing one, progress changing from 25% to 17% and persisting after reload with two zeros intact. Ask and Budget Chat exercised by component tests.
+- Merge backend before frontend. Integration and demo restart remain separate. Demo processes on 3000 and 8360 unchanged.
