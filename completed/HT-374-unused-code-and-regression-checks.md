@@ -41,7 +41,7 @@ Start inventory and checks from [KAN-68 / HT-371](https://jasonryanhello.atlassi
 ## Delivery and verification
 
 - [x] Implement in isolated worktrees with separate fixtures, databases and ports. Keep the permanent demo and investor volumes untouched during development. Review each phase and record test evidence and outstanding decisions.
-- [ ] Run affected suites, lint and production build. Repeat the PR review and fix loop against current main. For an authorised cutover, merge backend first where applicable, fast-forward the permanent checkouts and coordinate one restart. Verify a live homepage answer, Maya’s populated Control Centre, Admin’s Brighton Data Room and Partner logins with aggregate-only reporting on localhost:3000 before closure.
+- [x] Run affected suites, lint and production build. Repeat the PR review and fix loop against current main. For an authorised cutover, merge backend first where applicable, fast-forward the permanent checkouts and coordinate one restart. Verify a live homepage answer, Maya’s populated Control Centre, Admin’s Brighton Data Room and Partner logins with aggregate-only reporting on localhost:3000 before closure.
 
 ## Implementation Log
 
@@ -88,9 +88,16 @@ Retained env-cmd pending confirmation about external shell scripts. The empty co
 
 - [Backend PR 64](https://github.com/jasonlryan/HomeTruth-be/pull/64) from 10ab8a91617b87fe2ec80765d6bebfe2f8833170 to 4a6e1eb4dd1acb50f96576645a013920d90b381c.
 - [Frontend PR 67](https://github.com/jasonlryan/HomeTruth-fe/pull/67) from 01439c778e66a872a18c0ee8f5f5f2b9f4ea7930 to b611be99179f1774b7574ca0fcdf60c72e2c1af7.
-- Reviewed both diffs twice against main. Fixed lint integration, untracked and committed UI detection and 13 missing table mappings. Rechecked ancestry, clean diffs and GitGuardian. No outstanding findings or review threads. Independent approval remains outstanding.
+- Reviewed both diffs twice against main. Fixed lint integration, untracked and committed UI detection and 13 missing table mappings. Rechecked ancestry, clean diffs and GitGuardian. No outstanding findings or review threads.
 - [Delivery playbook](https://github.com/jasonlryan/hometruth/blob/main/docs/product/agent-delivery-playbook.md) and [domain model](https://github.com/jasonlryan/hometruth/blob/main/docs/product/hometruth-domain-model.md) updated at 7d25f02. The ontology covers 69 concepts, 148 relationships and all 80 domain tables. The migrated MySQL comparison covered 81 tables including SequelizeMeta, 914 columns and 183 foreign keys. Transactional fixtures exercised profile answers, budgets, saved notes, conversations and an invalid relationship.
 - Frontend npm run lint rejects unmapped UI changes. Run npm run review with the paired backend and migrated scratch DB. Eight explicit workflow contracts provide initial coverage. Static analysis of 118 client calls and 236 routes cannot prove dynamic behaviour or access control. Heuristic findings remain advisory. These are local checks without GitHub branch enforcement.
 - Clean installs, 357 backend tests, 400 frontend tests across 75 suites, 20 script and role checks, lint and production build passed. Existing chrome redeclaration and stale Browserslist warnings remain. CLI, extension, reference export and visual harness checks passed.
 - Isolated production browser checks covered Ask with synthetic data, all calculator aliases and saved viewer, profile, settings, charts, notes and ontology navigation. Isolated API and MySQL checks covered private previews, Admin search and UTF-8 download, upload and removal, plus all four Partner programme types, consent, suppression, exports, audit and revocation. External services were stubbed.
-- No merge or demo restart. Reserve the final checklist item for the authorised backend-first cutover and live four-journey verification.
+
+## Completed on 30 December 2026
+
+- Merged backend #64 first at 9216341055ad96b1a052c46e921cdd33a5a683bf, then frontend #67 at d6a7c1706c529646f5a940b55e6b1d5a2e25bd8b. Both trees matched the reviewed heads exactly. Fixes were confined to feature branches. GitGuardian passed with no open threads or requested changes. No independent GitHub review was submitted.
+- Repeated the merged regression gate. All 357 backend, 400 frontend and 20 script checks passed, along with lint (existing warning), production build, source and ontology review and isolated Partner lifecycle, permissions and evidence checks. MySQL matched 81 tables, 914 columns and 183 foreign keys.
+- Fast-forwarded both permanent main checkouts, installed clean locked dependencies and restarted once. Investor schema and all table counts matched before live testing. MySQL was healthy and Qdrant connected to existing collections.
+- Chrome on localhost:3000 returned a live 1,252-character homepage answer (HTTP 200). Maya's populated Control Centre, reviewed survey, repair start, quota and profile passed. Robin, Admin's 1,000-address Brighton Data Room and profile ontology navigation passed.
+- Five Partner checks initially skipped the required Open programme action. Repeating the established role-specific flow passed all seven login paths with aggregate-only access and the correct evidence or auditor view. Only guest chat claims, guest sessions and Partner access audit event counts changed during live checks.
