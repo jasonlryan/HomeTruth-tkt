@@ -4,7 +4,7 @@
 **Repo:** both
 **Jira:** [KAN-68](https://jasonryanhello.atlassian.net/browse/KAN-68)
 **Created:** 2026-12-29
-**Updated:** 2026-12-29
+**Updated:** 2026-12-30
 
 ## Goal
 
@@ -54,7 +54,7 @@ Give repeated rules one tested implementation, remove obsolete paths and preserv
 
 - [Backend PR 61](https://github.com/jasonlryan/HomeTruth-be/pull/61) from 9a96994 to 4fb242c
 - [Frontend PR 64](https://github.com/jasonlryan/HomeTruth-fe/pull/64) from 8f612a5 to a15c84d
-- Both target main. Keep open until merge and the permanent demo cutover have passed.
+- Both merged to main. See completion evidence below.
 
 ### Phase 1
 
@@ -83,3 +83,10 @@ The draft review found an optional permission argument and a scan that counted r
 346 backend tests passed with isolated KAN-62, HT-369 and HT-370 MySQL databases. 378 frontend tests and 14 launcher and audit checks passed. Production build passed. Lint had zero errors and one pre-existing chrome global warning in src/popup.jsx.
 
 Chrome on a separate seeded project verified Maya’s saved follow-up after reload, quota and recommendations, 1,000 Brighton addresses, and Sponsor, Programme Manager, Analyst and Privacy Auditor logins. HTTP checks verified aggregate 5 of 10 engagement, suppression, audit and export restrictions. Verified Admin literal search, pagination, last-result deletion, upload and clearing search against MySQL with stubbed vectors. Calculator starts and saved conversation, Ask and Dashboard formatting, and homepage answers with and without a source link used deterministic responses. No live AI generation or investor data was used. The permanent demo was left running unchanged.
+
+## 2026-12-30 · Completed after main demo verification
+
+- Reviewed both unchanged patches again. GitGuardian passed, with no unresolved findings or threads. [Backend PR 61](https://github.com/jasonlryan/HomeTruth-be/pull/61) merged first at a16af9ff3b610d4d1306e990185bf2baf4a2b912, then [frontend PR 64](https://github.com/jasonlryan/HomeTruth-fe/pull/64) at 6a0942de2036761bd8fea834c7621771043fbfac. Each merge tree matched the reviewed head. No Actions runs were listed.
+- On the merged code, all 346 backend tests, 378 frontend tests and 14 script checks passed. Production build passed. Lint reported the existing popup.jsx chrome warning. Repeated the populated library search, deletion, upload and clear checks on disposable MySQL with stubbed vector writes.
+- Started the previously stopped investor MySQL container with its existing volume. Fast-forwarded both permanent main checkouts and performed one coordinated restart. Schema and table counts matched immediately after restart. Qdrant reused both existing collections. No reset, reseed or migration on the demo.
+- On localhost:3000 the live homepage returned HTTP 200 and a 1,214-character answer. Maya’s populated Control Centre, repair evidence and saved-item quota, Admin’s 1,000-address Brighton Data Room and all four Partner roles passed. The separate insurer API was offline. Started it with its existing launcher on 8364, then repeated every role check successfully, including the three insurer roles and Robin. Only guest chat sessions, guest claims and partner audit counts changed during verification. Both main checkouts clean.
