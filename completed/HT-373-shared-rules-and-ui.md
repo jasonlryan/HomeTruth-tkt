@@ -43,7 +43,7 @@ Use the shipped [KAN-66 / HT-369](https://jasonryanhello.atlassian.net/browse/KA
 ## Delivery and verification
 
 - [x] Implement in isolated worktrees with separate fixtures, databases and ports. Keep the permanent demo and investor volumes untouched during development. Review each phase and record test evidence and outstanding decisions.
-- [ ] Run affected suites, lint and production build. Repeat the PR review and fix loop against current main. For an authorised cutover, merge backend first where applicable, fast-forward the permanent checkouts and coordinate one restart. Verify a live homepage answer, Maya’s populated Control Centre, Admin’s Brighton Data Room and Partner logins with aggregate-only reporting on localhost:3000 before closure.
+- [x] Run affected suites, lint and production build. Repeat the PR review and fix loop against current main. For an authorised cutover, merge backend first where applicable, fast-forward the permanent checkouts and coordinate one restart. Verify a live homepage answer, Maya’s populated Control Centre, Admin’s Brighton Data Room and Partner logins with aggregate-only reporting on localhost:3000 before closure.
 
 ## Implementation Log
 
@@ -60,5 +60,13 @@ Use the shipped [KAN-66 / HT-369](https://jasonryanhello.atlassian.net/browse/KA
 - Reviewed both drafts against current main. The profile editor could display an omitted answer as cleared. Fixed only on the feature branch. Confirmed results now drive the saved view and failed drafts remain editable. Existing answers need replacements because omission leaves them stored. Added retry, cancellation and omission tests. Second review found no remaining actionable issues or review threads.
 - Final local checks passed with 355 backend, 397 frontend and 14 script tests, no skips, production build and lint with one existing popup.jsx chrome warning. Playwright verified profile save and reload against the synthetic API, settings, Ask keyboard and button submission, focus, pending sends, cancellation, saved links and code, and empty charts. Ask replies and chart data used fixtures. No live model calls.
 - Isolated API on 18372 and MySQL on 13372 verified all four profile types, mixed batch, persisted settings and Partner HTTP logins, 5 of 10 aggregate, small-cell suppression, audit permissions and export restrictions. Demo ports 3000 and 8360 and investor volumes were left in place.
-- Pending separate backend-first merge, coordinated demo cutover and live journey checks before closure.
-- Both PRs are ready and mergeable. GitGuardian passed on both reviewed heads. No GitHub Actions runs or external reviews were reported. Local regression results are recorded above.
+
+## 2026-12-30 · Completed after main demo verification
+
+- Reviewed both PRs against current main. All code changes stayed on the feature branches. No outstanding findings or review threads. GitGuardian passed on both final heads. GitHub Actions listed no merge runs.
+- [Backend PR 63](https://github.com/jasonlryan/HomeTruth-be/pull/63) merged first at 10ab8a91617b87fe2ec80765d6bebfe2f8833170. [Frontend PR 66](https://github.com/jasonlryan/HomeTruth-fe/pull/66) included the ontology update at e944968573e8f1f71a5075028a09f67e4a0a307f and merged at 01439c778e66a872a18c0ee8f5f5f2b9f4ea7930. Both merge trees matched the reviewed heads.
+- The Admin ontology and [domain model](https://github.com/jasonlryan/hometruth/blob/main/docs/product/hometruth-domain-model.md#customer-profile) now identify Customer profile, Profile question, Profile option and Profile answer. Answers belong to a person. Completion grants no consent or Partner access. The four foreign keys match the database atlas and baseline migration. Legacy quiz names remain in storage and routes.
+- Both final head and merge runs passed 355 backend, 398 frontend and 14 script checks. Production builds passed. Lint retained one existing popup.jsx warning. Chrome verified the profile, settings, Ask layouts, saved links and code, empty Admin charts and both guide links.
+- Fast-forwarded both permanent main checkouts with one coordinated restart. Schema and counts matched immediately afterwards. No migrations, reseeding or volume replacements. Only guest chat claims, guest sessions and Partner audit counts changed during live verification.
+- On localhost:3000 the homepage returned HTTP 200 with a 1,439-character answer. Maya’s populated Control Centre, repair evidence, allowance and Your profile passed. The main fixture has zero profile questions. Populated save and reload were verified in isolation. Admin showed 1,000 Brighton addresses and both ontology links worked.
+- Recovered the separate insurer MySQL container after a Docker out-of-memory stop using its existing volume. Verified healthy. All four Partner roles, three insurer roles and Robin passed. Opened programme details for non-sponsors and verified aggregate views and definitions-only auditor views.
