@@ -42,7 +42,7 @@ Build on [KAN-67 / HT-370](https://jasonryanhello.atlassian.net/browse/KAN-67) l
 ## Delivery and verification
 
 - [x] Implement in isolated worktrees with separate fixtures, databases and ports. Keep the permanent demo and investor volumes untouched during development. Review each phase and record test evidence and outstanding decisions.
-- [ ] Run affected suites, lint and production build. Repeat the PR review and fix loop against current main. For an authorised cutover, merge backend first where applicable, fast-forward the permanent checkouts and coordinate one restart. Verify a live homepage answer, Maya’s populated Control Centre, Admin’s Brighton Data Room and Partner logins with aggregate-only reporting on localhost:3000 before closure.
+- [x] Run affected suites, lint and production build. Repeat the PR review and fix loop against current main. For an authorised cutover, merge backend first where applicable, fast-forward the permanent checkouts and coordinate one restart. Verify a live homepage answer, Maya’s populated Control Centre, Admin’s Brighton Data Room and Partner logins with aggregate-only reporting on localhost:3000 before closure.
 
 ## Implementation Log
 
@@ -69,4 +69,12 @@ Review fixes on the feature branches reject mismatched preview IDs, abort stale 
 - All 346 backend, 387 frontend and 14 script tests passed. Isolated MySQL fixtures included KAN-62, HT-369 and HT-370. Production build passed. Lint had zero errors and the existing popup.jsx chrome warning.
 - Chrome on the production build with isolated API routes and MySQL verified Dashboard and Vault DOCX text, PDF image and fallback, image-only and missing-file states. Verified the entire 2,160-character UTF-8 download, literal search, pagination, deletion on the final page, multipart upload and clear. Tested stale responses, failed downloads, duplicate submission, draft reopening and mixed URL retries.
 - Round-tripped PDF, DOCX, TXT, manual and URL entries through the shared API. File extraction used real fixtures. URL scraping, PDF image conversion and vector operations used test doubles. No live providers, investor writes or demo restart.
-- Awaiting an authorised backend-first merge, coordinated permanent demo update and live checks before closure.
+
+## 2026-12-30 · Completed after main demo verification
+
+- Rechecked both reviewed patches against current main. No unresolved findings or review threads. GitGuardian passed. [Backend PR 62](https://github.com/jasonlryan/HomeTruth-be/pull/62) merged first at ab701d185350fca107d5a590ed8806e8f43068b3, then [frontend PR 65](https://github.com/jasonlryan/HomeTruth-fe/pull/65) at 7ad8d53117c77a92f757ddd05871a9c591d7b549. Both merge trees matched the reviewed heads. No Actions runs listed.
+- Repeated the full gate on the merges. All 346 backend, 387 frontend and 14 script tests passed. Production build passed. Lint had zero errors and the existing popup.jsx warning.
+- Isolated MySQL and Chrome verified the 2,160-character UTF-8 download, search, paging, final-page deletion, upload, clear and both preview surfaces. PDF, DOCX, TXT, URL and manual entries round-tripped as stored text. URL fetching, PDF image conversion and vector writes used doubles.
+- Fast-forwarded both permanent main checkouts and restarted once. Schema and counts matched immediately afterwards. Only guest chat sessions, guest claims and Partner audit counts changed during smoke tests. No demo uploads, deletions, migrations or reseeding.
+- Live localhost:3000 returned HTTP 200 with a 1,284-character homepage answer. Maya’s populated Control Centre, repair evidence, allowance and Vault text preview passed. Admin’s Brighton Data Room showed 1,000 addresses. The shared library had zero records. Empty search and clear passed, Admin could not retrieve Maya’s preview and anonymous download was denied.
+- All four Partner roles and three insurer roles reached Programme review. Robin also passed. Aggregate suppression and auditor restrictions passed in isolated tests. Automatic approval review blocked an additional live Partner API verification due to potential persistent audit writes. That optional check was not run.
